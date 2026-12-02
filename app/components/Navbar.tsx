@@ -77,6 +77,8 @@ export default function Navbar() {
           <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
+              aria-expanded={isOpen}
+              aria-label={isOpen ? "Close navigation" : "Open navigation"}
               className="inline-flex items-center justify-center p-2 text-slate-300 hover:text-emerald-300 hover:bg-white/5 transition-colors duration-200"
             >
               <svg

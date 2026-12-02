@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
@@ -27,6 +27,9 @@ import {
   Cpu,
   HardDrive,
   Wrench,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
 } from "lucide-react";
 
 export default function Home() {
@@ -42,6 +45,12 @@ export default function Home() {
     "idle" | "loading" | "success" | "error"
   >("idle");
   const [languageOpen, setLanguageOpen] = useState(false);
+  const [portfolioIndex, setPortfolioIndex] = useState(0);
+  const [serviceIndex, setServiceIndex] = useState(0);
+  const [portfolioCanPrev, setPortfolioCanPrev] = useState(false);
+  const [portfolioCanNext, setPortfolioCanNext] = useState(true);
+  const [servicesCanPrev, setServicesCanPrev] = useState(false);
+  const [servicesCanNext, setServicesCanNext] = useState(true);
   const [scheduleCallOpen, setScheduleCallOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<
     (typeof projects)[0] | null
@@ -49,16 +58,56 @@ export default function Home() {
 
   // Embla Carousels
   const [servicesEmblaRef, servicesEmblaApi] = useEmblaCarousel({
-    align: "start",
+    align: "center",
     skipSnaps: false,
-    dragFree: true,
+    loop: false,
+    containScroll: "trimSnaps",
   });
 
   const [portfolioEmblaRef, portfolioEmblaApi] = useEmblaCarousel({
-    align: "start",
+    align: "center",
     skipSnaps: false,
-    dragFree: true,
+    loop: false,
+    containScroll: "trimSnaps",
   });
+
+  useEffect(() => {
+    if (!portfolioEmblaApi) return;
+
+    const syncPortfolio = () => {
+      setPortfolioIndex(portfolioEmblaApi.selectedScrollSnap());
+      setPortfolioCanPrev(portfolioEmblaApi.canScrollPrev());
+      setPortfolioCanNext(portfolioEmblaApi.canScrollNext());
+    };
+
+    syncPortfolio();
+    portfolioEmblaApi.on("select", syncPortfolio);
+    portfolioEmblaApi.on("reInit", syncPortfolio);
+
+    return () => {
+      portfolioEmblaApi.off("select", syncPortfolio);
+      portfolioEmblaApi.off("reInit", syncPortfolio);
+    };
+  }, [portfolioEmblaApi]);
+
+  useEffect(() => {
+    if (!servicesEmblaApi) return;
+
+    const syncServices = () => {
+      setServiceIndex(servicesEmblaApi.selectedScrollSnap());
+      setServicesCanPrev(servicesEmblaApi.canScrollPrev());
+      setServicesCanNext(servicesEmblaApi.canScrollNext());
+    };
+
+    syncServices();
+    servicesEmblaApi.on("select", syncServices);
+    servicesEmblaApi.on("reInit", syncServices);
+
+    return () => {
+      servicesEmblaApi.off("select", syncServices);
+      servicesEmblaApi.off("reInit", syncServices);
+    };
+  }, [servicesEmblaApi]);
 
   // Section refs for smooth scrolling
   const servicesSectionRef = useRef<HTMLElement>(null);
@@ -95,6 +144,7 @@ export default function Home() {
       tags: ["React", "Framer Motion", "shadcn/ui"],
       results: ["Real-time data sync", "Enhanced user engagement"],
       featured: true,
+      accent: "#9dffc1",
       url: "https://www.tecwebstudio.it", // Add your website URL here
       screenshot: "", // Optional: Add screenshot image URL
     },
@@ -108,6 +158,7 @@ export default function Home() {
       tags: ["Web Design", "SEO", "Responsive"],
       results: ["Improved brand presence", "Clear service navigation"],
       featured: true,
+      accent: "#67e8f9",
       url: "https://relevihealing.it",
       screenshot: "",
     },
@@ -121,7 +172,8 @@ export default function Home() {
       tags: ["CMS", "MongoDB", "Real-time"],
       results: ["Increased membership sign-ups", "Streamlined class bookings"],
       featured: false,
-      url: "https://newbodyline2.altervista.org", // Add your website URL here
+      accent: "#fbbf24",
+      url: "https://newbodyline2.it",
       screenshot: "", // Optional: Add screenshot image URL
     },
     {
@@ -134,6 +186,7 @@ export default function Home() {
       tags: ["JS", "AI Powered"],
       results: ["Increased home efficiency", "Remote control access"],
       featured: true,
+      accent: "#a7f3d0",
       url: "https://nexthousedomotica.vercel.app",
       screenshot: "", // Optional: Add screenshot image URL
     },
@@ -147,6 +200,7 @@ export default function Home() {
       tags: ["E-Commerce", "CMS", "SEO"],
       results: ["40% increase in leads", "Top 1 Google ranking"],
       featured: false,
+      accent: "#c4b5fd",
       url: "https://utopia1.altervista.org/", // Add your website URL here
       screenshot: "", // Optional: Add screenshot image URL
     },
@@ -160,6 +214,7 @@ export default function Home() {
       tags: ["JS", "AI Powered", "Mobile"],
       results: [""],
       featured: false,
+      accent: "#f0abfc",
       url: "https://cicli-sonno.vercel.app", // Add your website URL here
       screenshot: "", // Optional: Add screenshot image URL
     },
@@ -375,6 +430,26 @@ export default function Home() {
       ? projects
       : projects.filter((p) => p.categories.includes(selectedCategory));
 
+  const selectCategory = useCallback(
+    (category: string) => {
+      setSelectedCategory(category);
+      window.requestAnimationFrame(() => portfolioEmblaApi?.scrollTo(0));
+    },
+    [portfolioEmblaApi],
+  );
+
+  const setCardSpotlight = (event: React.MouseEvent<HTMLElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty(
+      "--pointer-x",
+      `${event.clientX - bounds.left}px`,
+    );
+    event.currentTarget.style.setProperty(
+      "--pointer-y",
+      `${event.clientY - bounds.top}px`,
+    );
+  };
+
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormStatus("loading");
@@ -460,7 +535,7 @@ export default function Home() {
               </motion.p>
 
               <motion.div
-                className="flex flex-col gap-3 pt-4"
+                className="hero-actions flex flex-col sm:flex-row gap-3 pt-4"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.3 }}
@@ -602,7 +677,7 @@ export default function Home() {
             </p>
           </motion.div>
 
-          <div className="flex flex-wrap gap-2 mb-12 justify-center">
+          <div className="filter-rail mb-12" role="group" aria-label={t("portfolio.badge")}>
             {[
               "all",
               "ecommerce",
@@ -615,8 +690,9 @@ export default function Home() {
                 key={cat}
                 variant={selectedCategory === cat ? "default" : "outline"}
                 size="sm"
-                onClick={() => setSelectedCategory(cat)}
-                className="text-xs sm:text-sm cursor-pointer"
+                onClick={() => selectCategory(cat)}
+                aria-pressed={selectedCategory === cat}
+                className="filter-button text-xs sm:text-sm cursor-pointer"
               >
                 {categoryLabels[cat as keyof typeof categoryLabels]}
               </Button>
@@ -624,8 +700,8 @@ export default function Home() {
           </div>
 
           <div className="relative">
-            <div className="portfolio-track overflow-hidden rounded-lg" ref={portfolioEmblaRef}>
-              <div className="flex gap-4 sm:gap-6">
+            <div className="portfolio-track" ref={portfolioEmblaRef}>
+              <div className="showcase-track">
                 {filteredProjects.map((project, index) => (
                   <motion.div
                     key={project.id}
@@ -633,18 +709,40 @@ export default function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.05 }}
                     viewport={{ once: true }}
-                    className="flex-shrink-0 w-[19rem] sm:w-96 cursor-pointer"
-                    onClick={() => setSelectedProject(project)}
+                    className="showcase-slide cursor-pointer"
                   >
                     <Card
                       variant={project.featured ? "elevated" : "default"}
                       className="project-card group overflow-hidden relative h-full flex flex-col p-4 sm:p-6"
+                      onClick={() => setSelectedProject(project)}
+                      onMouseMove={setCardSpotlight}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          setSelectedProject(project);
+                        }
+                      }}
+                      role="button"
+                      tabIndex={0}
+                      style={{ "--project-accent": project.accent } as React.CSSProperties}
                     >
+                      <div className="project-visual">
+                        <div className="project-domain">{project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</div>
+                        <div className="project-visual-grid" />
+                        <div className="project-visual-icon">{project.image}</div>
+                        <button
+                          className="project-open"
+                          aria-label={`${t("common.yes")} ${t(project.titleKey)}`}
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setSelectedProject(project);
+                          }}
+                        >
+                          <ArrowUpRight className="w-4 h-4" />
+                        </button>
+                      </div>
                       <div className="relative z-10 flex flex-col flex-grow select-none">
-                        <div className="flex items-start justify-between mb-2 sm:mb-2">
-                          <div className="font-display text-4xl text-slate-600 flex-shrink-0" aria-hidden="true">
-                            {project.image}
-                          </div>
+                        <div className="flex items-start justify-end mb-4">
                           {project.featured && (
                             <Badge variant="success" className="text-xs">
                               {t("portfolio.featured")}
@@ -679,44 +777,28 @@ export default function Home() {
             </div>
 
             {/* Arrow Buttons */}
-            <div className="flex gap-2 mt-4 mb-0">
+            <div className="carousel-controls">
               <button
                 onClick={() => portfolioEmblaApi?.scrollPrev()}
                 aria-label={t("common.previous")}
-                className="p-3 border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
+                disabled={!portfolioCanPrev}
+                className="carousel-arrow"
               >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 19l-7-7 7-7"
-                  />
-                </svg>
+                <ArrowLeft className="w-4 h-4" />
               </button>
+              <div className="carousel-progress">
+                <span style={{ transform: `scaleX(${(portfolioIndex + 1) / filteredProjects.length})` }} />
+              </div>
+              <span className="carousel-count">
+                {String(portfolioIndex + 1).padStart(2, "0")} / {String(filteredProjects.length).padStart(2, "0")}
+              </span>
               <button
                 onClick={() => portfolioEmblaApi?.scrollNext()}
                 aria-label={t("common.next")}
-                className="p-3 border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
+                disabled={!portfolioCanNext}
+                className="carousel-arrow"
               >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -776,8 +858,8 @@ export default function Home() {
           </motion.div>
 
           <div className="relative">
-            <div className="service-track overflow-hidden rounded-lg" ref={servicesEmblaRef}>
-              <div className="flex gap-6 sm:gap-8">
+            <div className="service-track" ref={servicesEmblaRef}>
+              <div className="showcase-track">
                 {services.map((service, index) => (
                   <motion.div
                     key={service.id}
@@ -785,13 +867,14 @@ export default function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
                     viewport={{ once: true }}
-                    className="flex-shrink-0 w-80 select-none"
+                    className="service-slide select-none"
                   >
                     <Card
                       variant="elevated"
                       className="service-card group h-full flex flex-col"
+                      onMouseMove={setCardSpotlight}
                     >
-                      <div className="text-emerald-300 mb-6">
+                      <div className="service-icon">
                         {service.icon}
                       </div>
                       <CardTitle className="group-hover:text-emerald-400 transition-colors text-sm sm:text-base lg:text-lg overflow-hidden text-ellipsis leading-tight">
@@ -814,44 +897,28 @@ export default function Home() {
             </div>
 
             {/* Arrow Buttons */}
-            <div className="flex gap-2 mt-4 mb-0">
+            <div className="carousel-controls">
               <button
                 onClick={() => servicesEmblaApi?.scrollPrev()}
                 aria-label={t("common.previous")}
-                className="p-3 border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
+                disabled={!servicesCanPrev}
+                className="carousel-arrow"
               >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 19l-7-7 7-7"
-                  />
-                </svg>
+                <ArrowLeft className="w-4 h-4" />
               </button>
+              <div className="carousel-progress">
+                <span style={{ transform: `scaleX(${(serviceIndex + 1) / services.length})` }} />
+              </div>
+              <span className="carousel-count">
+                {String(serviceIndex + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
+              </span>
               <button
                 onClick={() => servicesEmblaApi?.scrollNext()}
                 aria-label={t("common.next")}
-                className="p-3 border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
+                disabled={!servicesCanNext}
+                className="carousel-arrow"
               >
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 5l7 7-7 7"
-                  />
-                </svg>
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -1283,22 +1350,50 @@ export default function Home() {
               </h4>
               <ul className="space-y-2 text-slate-400 text-xs sm:text-sm">
                 <li>
-                  <a className="hover:text-emerald-400 transition-colors">
+                  <a
+                    href="#services-section"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      scrollToSection(servicesSectionRef);
+                    }}
+                    className="hover:text-emerald-400 transition-colors"
+                  >
                     {t("footer.webDesign")}
                   </a>
                 </li>
                 <li>
-                  <a className="hover:text-emerald-400 transition-colors">
+                  <a
+                    href="#services-section"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      scrollToSection(servicesSectionRef);
+                    }}
+                    className="hover:text-emerald-400 transition-colors"
+                  >
                     {t("footer.development")}
                   </a>
                 </li>
                 <li>
-                  <a className="hover:text-emerald-400 transition-colors">
+                  <a
+                    href="#services-section"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      scrollToSection(servicesSectionRef);
+                    }}
+                    className="hover:text-emerald-400 transition-colors"
+                  >
                     {t("footer.ecommerce")}
                   </a>
                 </li>
                 <li>
-                  <a className="hover:text-emerald-400 transition-colors">
+                  <a
+                    href="#services-section"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      scrollToSection(servicesSectionRef);
+                    }}
+                    className="hover:text-emerald-400 transition-colors"
+                  >
                     {t("footer.seo")}
                   </a>
                 </li>
@@ -1377,12 +1472,6 @@ export default function Home() {
                   className="text-slate-400 hover:text-emerald-400 transition-colors text-xs sm:text-sm"
                 >
                   LinkedIn
-                </a>
-                <a
-                  href="#"
-                  className="text-slate-400 hover:text-emerald-400 transition-colors text-xs sm:text-sm"
-                >
-                  Twitter
                 </a>
               </div>
             </motion.div>
