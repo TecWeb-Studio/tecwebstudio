@@ -10,17 +10,17 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Card({ children, className, variant = "default", ...props }: CardProps) {
   const variantStyles = {
     default:
-      "border border-emerald-500/20 bg-gradient-to-br from-slate-800/30 to-slate-900/30",
+      "border border-slate-800 bg-slate-950/80",
     elevated:
-      "border border-emerald-500/30 bg-gradient-to-br from-slate-800/50 to-slate-900/50 shadow-lg shadow-emerald-500/10",
+      "border border-slate-700 bg-slate-900",
     glass:
-      "border border-emerald-400/30 bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl",
+      "border border-slate-700 bg-slate-900/70",
   };
 
   return (
     <div
       className={cn(
-        "rounded-xl p-6 backdrop-blur-sm transition-all duration-300 hover:border-emerald-400/50 card-glow hover:shadow-lg hover:shadow-emerald-500/5 hover:-translate-y-0.5",
+        "rounded-md p-6 transition-colors duration-200 hover:border-emerald-400/50",
         variantStyles[variant],
         className
       )}

@@ -1,6 +1,5 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
-import LanguageDetector from "i18next-browser-languagedetector";
 
 // Import translation files
 import en from "./public/locales/en.json";
@@ -18,7 +17,6 @@ const resources = {
 // Only initialize if not already initialized
 if (!i18n.isInitialized) {
   i18n
-    .use(LanguageDetector)
     .use(initReactI18next)
     .init({
       resources,
@@ -27,11 +25,6 @@ if (!i18n.isInitialized) {
       interpolation: {
         escapeValue: false,
       },
-      detection: {
-        order: ["localStorage", "navigator"],
-        caches: ["localStorage"],
-      },
-      // Disable detection on initialization to prevent hydration mismatch
       react: {
         useSuspense: false,
       },

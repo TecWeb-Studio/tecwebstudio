@@ -6,7 +6,7 @@
 
 ## 🚀 About Us
 
-We are two talented students from **ITTS Vito Volterra** dedicated to creating exceptional digital solutions that drive real business results. We combine cutting-edge modern design with robust technology to empower your firm with the digital presence it deserves.
+We are two digital professionals studying at the **University of Udine**, dedicated to creating thoughtful digital solutions that drive real business results. We combine focused design with robust technology to give companies and professionals a reliable digital presence.
 
 ---
 
@@ -93,7 +93,7 @@ Visit our portfolio to see our latest work and get in touch.
 
 **Built with 💚 by TecWebStudio**
 
-_Two students from ITTS Vito Volterra creating digital excellence_
+_Two digital professionals creating thoughtful digital experiences_
 
 © 2026 TecWeb Studio. All rights reserved.
 

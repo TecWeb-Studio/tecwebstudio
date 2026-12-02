@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
 import useEmblaCarousel from "embla-carousel-react";
@@ -19,16 +19,14 @@ import {
   Phone,
   Linkedin,
   Github,
-  Star,
   Globe,
-  ExternalLink,
-  X,
-  ChevronRight,
-  Sparkles,
   Code2,
   Palette,
   Zap,
   Shield,
+  Cpu,
+  HardDrive,
+  Wrench,
 } from "lucide-react";
 
 export default function Home() {
@@ -81,7 +79,8 @@ export default function Home() {
   ];
 
   const handleLanguageChange = (code: "en" | "it" | "de" | "fr") => {
-    i18n.changeLanguage(code);
+    void i18n.changeLanguage(code);
+    window.localStorage.setItem("i18nextLng", code);
     setLanguageOpen(false);
   };
 
@@ -92,7 +91,7 @@ export default function Home() {
       categories: ["management"],
       descriptionKey: "portfolio.projects.tecwebPortfolio.description",
       clientKey: "",
-      image: "📊",
+      image: <Code2 className="w-8 h-8" />,
       tags: ["React", "Framer Motion", "shadcn/ui"],
       results: ["Real-time data sync", "Enhanced user engagement"],
       featured: true,
@@ -105,7 +104,7 @@ export default function Home() {
       categories: ["body", "corporate"],
       descriptionKey: "portfolio.projects.releviHealing.description",
       clientKey: "",
-      image: "🌿",
+      image: <Globe className="w-8 h-8" />,
       tags: ["Web Design", "SEO", "Responsive"],
       results: ["Improved brand presence", "Clear service navigation"],
       featured: true,
@@ -118,7 +117,7 @@ export default function Home() {
       categories: ["management", "body"],
       descriptionKey: "portfolio.projects.newBodyLine.description",
       clientKey: "portfolio.projects.newBodyLine.client",
-      image: "🏋️",
+      image: <Zap className="w-8 h-8" />,
       tags: ["CMS", "MongoDB", "Real-time"],
       results: ["Increased membership sign-ups", "Streamlined class bookings"],
       featured: false,
@@ -131,7 +130,7 @@ export default function Home() {
       categories: ["saas"],
       descriptionKey: "portfolio.projects.nextHouse.description",
       clientKey: "",
-      image: "🏠",
+      image: <Shield className="w-8 h-8" />,
       tags: ["JS", "AI Powered"],
       results: ["Increased home efficiency", "Remote control access"],
       featured: true,
@@ -144,7 +143,7 @@ export default function Home() {
       categories: ["corporate", "ecommerce"],
       descriptionKey: "portfolio.projects.utopia1.description",
       clientKey: "portfolio.projects.utopia1.client",
-      image: "🏕️",
+      image: <Palette className="w-8 h-8" />,
       tags: ["E-Commerce", "CMS", "SEO"],
       results: ["40% increase in leads", "Top 1 Google ranking"],
       featured: false,
@@ -157,7 +156,7 @@ export default function Home() {
       categories: ["body"],
       descriptionKey: "portfolio.projects.sleepingCycles.description",
       clientKey: "",
-      image: "⏰",
+      image: <Globe className="w-8 h-8" />,
       tags: ["JS", "AI Powered", "Mobile"],
       results: [""],
       featured: false,
@@ -224,7 +223,14 @@ export default function Home() {
       subtitleKey: "team.members.toselli.subtitle",
       roleKey: "team.members.toselli.role",
       schoolKey: "team.members.toselli.school",
-      skills: ["Vue.js", "React", "shadcn/ui", "Framer Motion"],
+      skills: [
+        "AI-Assisted Development",
+        "React",
+        "Next.js",
+        "Automation",
+        "UI/UX",
+        "Framer Motion",
+      ],
       image: (
         <img
           src="https://github.com/marcoice.png"
@@ -250,19 +256,13 @@ export default function Home() {
     body: t("portfolio.categories.body"),
   };
 
-  const stats = [
-    { value: "5+", labelKey: "stats.yearsExperience", icon: "⚡" },
-    { value: "Fast", labelKey: "stats.fastDevelopment", icon: "🚀" },
-    { value: "50k+", labelKey: "stats.codeLines", icon: "💻" },
-  ];
-
   // Servizi Completi
   const services = [
     {
       id: 1,
       title: t("services.webDesign.title"),
       description: t("services.webDesign.description"),
-      icon: "✨",
+      icon: <Palette className="w-7 h-7" />,
       features: [
         t("services.feature.customUI"),
         t("services.feature.responsive"),
@@ -273,7 +273,7 @@ export default function Home() {
       id: 2,
       title: t("services.development.title"),
       description: t("services.development.description"),
-      icon: "⚡",
+      icon: <Code2 className="w-7 h-7" />,
       features: [
         t("services.feature.fullStack"),
         t("services.feature.performance"),
@@ -295,7 +295,7 @@ export default function Home() {
       id: 4,
       title: t("services.seo.title"),
       description: t("services.seo.description"),
-      icon: "🚀",
+      icon: <Zap className="w-7 h-7" />,
       features: [
         t("services.feature.seoStrategy"),
         t("services.feature.performance"),
@@ -306,7 +306,7 @@ export default function Home() {
       id: 5,
       title: t("services.mobile.title"),
       description: t("services.mobile.description"),
-      icon: "📱",
+      icon: <Globe className="w-7 h-7" />,
       features: [
         t("services.feature.responsive"),
         t("services.feature.fastLoading"),
@@ -317,7 +317,7 @@ export default function Home() {
       id: 6,
       title: t("services.support.title"),
       description: t("services.support.description"),
-      icon: "🤝",
+      icon: <Shield className="w-7 h-7" />,
       features: [
         t("services.feature.availability"),
         t("services.feature.updates"),
@@ -328,11 +328,44 @@ export default function Home() {
       id: 7,
       title: t("services.translations.title"),
       description: t("services.translations.description"),
-      icon: "🌐",
+      icon: <Globe className="w-7 h-7" />,
       features: [
         t("services.feature.multilingual"),
         t("services.feature.culturalAdaptation"),
         t("services.feature.seoLocalization"),
+      ],
+    },
+    {
+      id: 8,
+      title: t("services.hardware.title"),
+      description: t("services.hardware.description"),
+      icon: <Cpu className="w-7 h-7" />,
+      features: [
+        t("services.feature.customBuilds"),
+        t("services.feature.upgrades"),
+        t("services.feature.diagnostics"),
+      ],
+    },
+    {
+      id: 9,
+      title: t("services.systems.title"),
+      description: t("services.systems.description"),
+      icon: <HardDrive className="w-7 h-7" />,
+      features: [
+        t("services.feature.installation"),
+        t("services.feature.backup"),
+        t("services.feature.optimization"),
+      ],
+    },
+    {
+      id: 10,
+      title: t("services.itSupport.title"),
+      description: t("services.itSupport.description"),
+      icon: <Wrench className="w-7 h-7" />,
+      features: [
+        t("services.feature.remoteSupport"),
+        t("services.feature.troubleshooting"),
+        t("services.feature.maintenance"),
       ],
     },
   ];
@@ -388,37 +421,13 @@ export default function Home() {
   };
 
   return (
-    <div className="w-full">
+    <div className="site-shell w-full">
       {/* Hero Section */}
-      <section className="relative min-h-screen w-full overflow-hidden pt-20">
-        {/* Animated dot grid background */}
-        <div className="absolute inset-0 dot-grid opacity-40"></div>
-
-        <div className="absolute inset-0 overflow-hidden">
-          <motion.div
-            className="absolute top-0 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"
-            animate={{ opacity: [0.3, 0.8, 0.3] }}
-            transition={{ duration: 4, repeat: Infinity }}
-          ></motion.div>
-          <motion.div
-            className="absolute bottom-0 right-1/4 w-96 h-96 bg-green-500/10 rounded-full blur-3xl"
-            animate={{ opacity: [0.3, 0.8, 0.3] }}
-            transition={{ duration: 4, repeat: Infinity, delay: 1 }}
-          ></motion.div>
-          {/* Extra ambient orbs */}
-          <motion.div
-            className="absolute top-1/3 right-1/6 w-64 h-64 bg-emerald-400/5 rounded-full animate-pulse-glow"
-          ></motion.div>
-          <motion.div
-            className="absolute bottom-1/4 left-1/6 w-48 h-48 bg-green-400/8 rounded-full animate-pulse-glow"
-            style={{ animationDelay: '2s' }}
-          ></motion.div>
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 h-full flex items-center justify-center">
+      <section className="hero-stage relative w-full overflow-hidden">
+        <div className="hero-inner relative z-10 max-w-7xl mx-auto px-6 h-full flex items-center justify-center">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
-              className="space-y-8"
+              className="hero-copy space-y-8"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
@@ -427,14 +436,14 @@ export default function Home() {
               <div className="space-y-4">
                 <Badge>{t("hero.badge")}</Badge>
                 <motion.h1
-                  className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight"
+                  className="text-5xl sm:text-6xl lg:text-7xl font-semibold text-white leading-[0.95] tracking-tight"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.1 }}
                   viewport={{ once: true }}
                 >
                   {t("hero.title.part1")}{" "}
-                  <span className="bg-gradient-to-r from-emerald-400 via-green-400 to-emerald-400 bg-clip-text text-transparent">
+                  <span className="block text-emerald-300 mt-2">
                     {t("hero.title.part2")}
                   </span>
                 </motion.h1>
@@ -474,6 +483,27 @@ export default function Home() {
                 </Button>
               </motion.div>
 
+              <motion.div
+                className="hero-proof-grid"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.45 }}
+                viewport={{ once: true }}
+              >
+                <div>
+                  <span className="hero-proof-value">Web</span>
+                  <span>{t("hero.proof.web")}</span>
+                </div>
+                <div>
+                  <span className="hero-proof-value">AI</span>
+                  <span>{t("hero.proof.ai")}</span>
+                </div>
+                <div>
+                  <span className="hero-proof-value">IT</span>
+                  <span>{t("hero.proof.it")}</span>
+                </div>
+              </motion.div>
+
               {/* <motion.div
                 className="flex flex-col sm:flex-row sm:items-center gap-4 pt-4"
                 initial={{ opacity: 0 }}
@@ -498,119 +528,66 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              className="relative hidden lg:block"
+              className="studio-panel-wrap relative hidden lg:block"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-green-500/20 rounded-2xl blur-2xl"></div>
-              <div className="relative bg-gradient-to-br from-slate-800/60 to-slate-900/60 backdrop-blur-xl border border-emerald-500/30 rounded-2xl p-8 space-y-6 overflow-hidden">
-                {/* Decorative corner accent */}
-                <div className="absolute -top-12 -right-12 w-32 h-32 bg-emerald-400/20 rounded-full blur-2xl"></div>
-                <div className="absolute -bottom-8 -left-8 w-24 h-24 bg-green-400/15 rounded-full blur-xl"></div>
-
-                {/* Code editor mockup */}
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-3 h-3 rounded-full bg-red-400/80"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-400/80"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-400/80"></div>
-                  <span className="text-slate-500 text-xs ml-2 font-mono">index.tsx</span>
-                </div>
-
-                <div className="font-mono text-sm space-y-1.5">
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3 }}
-                    viewport={{ once: true }}
-                  >
-                    <span className="text-purple-400">const</span>{" "}
-                    <span className="text-emerald-300">website</span>{" "}
-                    <span className="text-slate-400">=</span>{" "}
-                    <span className="text-yellow-300">{`{`}</span>
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.5 }}
-                    viewport={{ once: true }}
-                    className="pl-4"
-                  >
-                    <span className="text-blue-300">design</span>
-                    <span className="text-slate-400">:</span>{" "}
-                    <span className="text-green-300">&quot;futuristic&quot;</span>
-                    <span className="text-slate-500">,</span>
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.7 }}
-                    viewport={{ once: true }}
-                    className="pl-4"
-                  >
-                    <span className="text-blue-300">performance</span>
-                    <span className="text-slate-400">:</span>{" "}
-                    <span className="text-green-300">&quot;blazing&quot;</span>
-                    <span className="text-slate-500">,</span>
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.9 }}
-                    viewport={{ once: true }}
-                    className="pl-4"
-                  >
-                    <span className="text-blue-300">quality</span>
-                    <span className="text-slate-400">:</span>{" "}
-                    <span className="text-emerald-400">Infinity</span>
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 1.1 }}
-                    viewport={{ once: true }}
-                  >
-                    <span className="text-yellow-300">{`}`}</span>
-                    <span className="text-slate-500">;</span>
-                  </motion.div>
-                </div>
-
-                {/* Feature pills */}
-                <div className="grid grid-cols-2 gap-3 pt-2">
+              <div className="studio-panel p-8 sm:p-10">
+                <p className="text-xs uppercase tracking-[0.24em] text-emerald-300 mb-12">
+                  {t("hero.studio.badge")}
+                </p>
+                <p className="font-display text-4xl leading-tight text-white mb-10">
+                  {t("hero.studio.statement")}
+                </p>
+                <div className="space-y-0">
                   {[
-                    { icon: <Code2 className="w-4 h-4" />, label: "Clean Code" },
-                    { icon: <Zap className="w-4 h-4" />, label: "Fast & Light" },
-                    { icon: <Palette className="w-4 h-4" />, label: "Modern UI" },
-                    { icon: <Shield className="w-4 h-4" />, label: "Secure" },
-                  ].map((item, i) => (
-                    <motion.div
-                      key={i}
-                      className="flex items-center gap-2 px-3 py-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-emerald-300 text-xs font-medium hover:border-emerald-400/50 hover:bg-emerald-500/15 transition-all"
-                      whileHover={{ scale: 1.05, y: -2 }}
-                      transition={{ type: "spring", stiffness: 300 }}
+                    { icon: <Code2 className="w-4 h-4" />, label: t("hero.studio.development") },
+                    { icon: <Palette className="w-4 h-4" />, label: t("hero.studio.identity") },
+                    { icon: <Zap className="w-4 h-4" />, label: t("hero.studio.performance") },
+                    { icon: <Shield className="w-4 h-4" />, label: t("hero.studio.maintenance") },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex items-center gap-4 border-t border-slate-800 py-4 text-sm text-slate-300"
                     >
-                      {item.icon}
+                      <span className="text-emerald-300">{item.icon}</span>
                       {item.label}
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
+                <div className="absolute -left-3 top-8 h-20 w-px bg-emerald-400"></div>
               </div>
             </motion.div>
           </div>
         </div>
       </section>
 
+      <div className="capability-marquee" aria-hidden="true">
+        <div className="capability-marquee-track">
+          {[0, 1].map((group) => (
+            <div className="capability-marquee-group" key={group}>
+              <span>WEB DEVELOPMENT</span><i />
+              <span>AI SOLUTIONS</span><i />
+              <span>PC BUILD</span><i />
+              <span>IT SUPPORT</span><i />
+              <span>DIGITAL AUTOMATION</span><i />
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Portfolio Section, Featured Projects */}
       <div className="section-divider mx-auto max-w-5xl"></div>
       <section
         id="portfolio-section"
         ref={portfolioSectionRef}
-        className="relative z-10 py-24"
+        className="content-section relative z-10"
       >
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
-            className="text-center mb-8 sm:mb-12 lg:mb-16"
+            className="section-heading text-left"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -618,7 +595,7 @@ export default function Home() {
           >
             <Badge className="inline-block mb-4">{t("portfolio.badge")}</Badge>
             <h2 className="text-4xl lg:text-5xl font-bold">
-              <span className="bg-gradient-to-r from-white via-emerald-100 to-white bg-clip-text text-transparent">{t("portfolio.title")}</span>
+              {t("portfolio.title")}
             </h2>
             <p className="text-slate-400 mt-6 max-w-2xl mx-auto text-lg">
               {t("portfolio.description")}
@@ -647,7 +624,7 @@ export default function Home() {
           </div>
 
           <div className="relative">
-            <div className="overflow-hidden rounded-lg" ref={portfolioEmblaRef}>
+            <div className="portfolio-track overflow-hidden rounded-lg" ref={portfolioEmblaRef}>
               <div className="flex gap-4 sm:gap-6">
                 {filteredProjects.map((project, index) => (
                   <motion.div
@@ -656,29 +633,21 @@ export default function Home() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.05 }}
                     viewport={{ once: true }}
-                    className="flex-shrink-0 w-80 cursor-pointer"
+                    className="flex-shrink-0 w-[19rem] sm:w-96 cursor-pointer"
                     onClick={() => setSelectedProject(project)}
                   >
                     <Card
                       variant={project.featured ? "elevated" : "default"}
-                      className="group overflow-hidden relative h-full flex flex-col p-4 sm:p-6 hover:border-emerald-400/50 transition-colors"
+                      className="project-card group overflow-hidden relative h-full flex flex-col p-4 sm:p-6"
                     >
-                      {project.featured && (
-                        <div className="absolute -top-2 -right-2 bg-gradient-to-br from-emerald-400 to-green-500 rounded-full w-32 h-32 blur-2xl opacity-20"></div>
-                      )}
-
                       <div className="relative z-10 flex flex-col flex-grow select-none">
                         <div className="flex items-start justify-between mb-2 sm:mb-2">
-                          <motion.div
-                            className="text-3xl sm:text-4xl flex-shrink-0 "
-                            whileHover={{ scale: 1.1, rotate: 5 }}
-                            transition={{ type: "spring", stiffness: 300 }}
-                          >
+                          <div className="font-display text-4xl text-slate-600 flex-shrink-0" aria-hidden="true">
                             {project.image}
-                          </motion.div>
+                          </div>
                           {project.featured && (
                             <Badge variant="success" className="text-xs">
-                              ⭐
+                              {t("portfolio.featured")}
                             </Badge>
                           )}
                         </div>
@@ -713,7 +682,8 @@ export default function Home() {
             <div className="flex gap-2 mt-4 mb-0">
               <button
                 onClick={() => portfolioEmblaApi?.scrollPrev()}
-                className="p-3 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-400 transition-colors hover:scale-110 duration-200 cursor-pointer"
+                aria-label={t("common.previous")}
+                className="p-3 border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
               >
                 <svg
                   className="w-5 h-5"
@@ -731,7 +701,8 @@ export default function Home() {
               </button>
               <button
                 onClick={() => portfolioEmblaApi?.scrollNext()}
-                className="p-3 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-400 transition-colors hover:scale-110 duration-200 cursor-pointer"
+                aria-label={t("common.next")}
+                className="p-3 border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
               >
                 <svg
                   className="w-5 h-5"
@@ -785,11 +756,11 @@ export default function Home() {
       <section
         id="services-section"
         ref={servicesSectionRef}
-        className="relative z-10 py-24"
+        className="content-section relative z-10"
       >
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
-            className="text-center mb-8 sm:mb-12 lg:mb-16"
+            className="section-heading text-left"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -797,7 +768,7 @@ export default function Home() {
           >
             <Badge className="inline-block mb-4">{t("services.badge")}</Badge>
             <h2 className="text-4xl lg:text-5xl font-bold">
-              <span className="bg-gradient-to-r from-white via-emerald-100 to-white bg-clip-text text-transparent">{t("services.title")}</span>
+              {t("services.title")}
             </h2>
             <p className="text-slate-400 mt-6 max-w-2xl mx-auto text-lg">
               {t("services.description")}
@@ -805,7 +776,7 @@ export default function Home() {
           </motion.div>
 
           <div className="relative">
-            <div className="overflow-hidden rounded-lg" ref={servicesEmblaRef}>
+            <div className="service-track overflow-hidden rounded-lg" ref={servicesEmblaRef}>
               <div className="flex gap-6 sm:gap-8">
                 {services.map((service, index) => (
                   <motion.div
@@ -818,9 +789,9 @@ export default function Home() {
                   >
                     <Card
                       variant="elevated"
-                      className="group hover:shadow-emerald-500/20 h-full flex flex-col"
+                      className="service-card group h-full flex flex-col"
                     >
-                      <div className="text-5xl mb-3 sm:mb-4">
+                      <div className="text-emerald-300 mb-6">
                         {service.icon}
                       </div>
                       <CardTitle className="group-hover:text-emerald-400 transition-colors text-sm sm:text-base lg:text-lg overflow-hidden text-ellipsis leading-tight">
@@ -846,7 +817,8 @@ export default function Home() {
             <div className="flex gap-2 mt-4 mb-0">
               <button
                 onClick={() => servicesEmblaApi?.scrollPrev()}
-                className="p-3 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-400 transition-colors hover:scale-110 duration-200 cursor-pointer"
+                aria-label={t("common.previous")}
+                className="p-3 border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
               >
                 <svg
                   className="w-5 h-5"
@@ -864,7 +836,8 @@ export default function Home() {
               </button>
               <button
                 onClick={() => servicesEmblaApi?.scrollNext()}
-                className="p-3 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-400 transition-colors hover:scale-110 duration-200 cursor-pointer"
+                aria-label={t("common.next")}
+                className="p-3 border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
               >
                 <svg
                   className="w-5 h-5"
@@ -890,11 +863,11 @@ export default function Home() {
       <section
         id="team-section"
         ref={teamSectionRef}
-        className="relative z-10 py-24"
+        className="content-section relative z-10"
       >
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
-            className="text-center mb-8 sm:mb-12 lg:mb-16"
+            className="section-heading text-left"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -902,31 +875,28 @@ export default function Home() {
           >
             <Badge className="inline-block mb-4">{t("team.badge")}</Badge>
             <h2 className="text-4xl lg:text-5xl font-bold">
-              <span className="bg-gradient-to-r from-white via-emerald-100 to-white bg-clip-text text-transparent">{t("team.title")}</span>
+              {t("team.title")}
             </h2>
             <p className="text-slate-400 mt-6 max-w-2xl mx-auto text-lg">
               {t("team.description")}
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <div className="team-grid grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
             {teamMembers.map((member, index) => (
               <motion.div
                 key={member.id}
+                className="team-member"
                 initial={{ opacity: 0, x: index === 0 ? -30 : 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
                 viewport={{ once: true }}
               >
-                <Card variant="glass">
+                <Card variant="glass" className="member-card">
                   <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-                    <motion.div
-                      className="text-5xl sm:text-6xl flex-shrink-0"
-                      whileHover={{ scale: 1.1, rotate: 5 }}
-                      transition={{ type: "spring", stiffness: 300 }}
-                    >
+                    <div className="text-5xl sm:text-6xl flex-shrink-0 grayscale hover:grayscale-0 transition-[filter]">
                       {member.image}
-                    </motion.div>
+                    </div>
                     <div className="flex-1 min-w-0">
                       <CardTitle className="text-base sm:text-xl lg:text-2xl break-words leading-snug">
                         {t(member.nameKey)}
@@ -1028,11 +998,11 @@ export default function Home() {
       <section
         id="contact-section"
         ref={contactSectionRef}
-        className="relative z-10 py-24"
+        className="content-section relative z-10"
       >
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.div
-            className="text-center mb-8 sm:mb-12 lg:mb-16"
+            className="section-heading text-left"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -1040,21 +1010,22 @@ export default function Home() {
           >
             <Badge className="inline-block mb-4">{t("contact.badge")}</Badge>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">
-              <span className="bg-gradient-to-r from-white via-emerald-100 to-white bg-clip-text text-transparent">{t("contact.title")}</span>
+              {t("contact.title")}
             </h2>
             <p className="text-slate-400 mt-6 text-sm sm:text-base lg:text-lg">
               {t("contact.description")}
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 mb-12">
+          <div className="contact-grid grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8 mb-12">
             <motion.div
+              className="lg:col-span-2"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <Card variant="glass" className="h-full">
+              <Card variant="glass" className="contact-card h-full">
                 <div className="flex flex-col justify-between h-full gap-1.5">
                   {/* REMOVE THE H-FULL TO CROP THE ITEMS */}
                   <div className="flex items-start gap-3 sm:gap-4">
@@ -1156,12 +1127,13 @@ export default function Home() {
             </motion.div>
 
             <motion.div
+              className="lg:col-span-3"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
             >
-              <Card variant="glass">
+              <Card variant="glass" className="contact-form-card h-full">
                 <form onSubmit={handleContactSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -1178,7 +1150,7 @@ export default function Home() {
                             name: e.target.value,
                           })
                         }
-                        className="w-full px-3 sm:px-4 py-2.5 rounded-lg bg-slate-800/50 border border-emerald-500/20 text-white placeholder-slate-500 text-sm focus:border-emerald-400 focus:outline-none transition-all duration-300"
+                        className="w-full px-3 sm:px-4 py-3 rounded-sm bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-sm focus:border-emerald-400 focus:outline-none transition-colors duration-200"
                         placeholder={t("contact.form.namePlaceholder")}
                       />
                     </div>
@@ -1197,7 +1169,7 @@ export default function Home() {
                             email: e.target.value,
                           })
                         }
-                        className="w-full px-3 sm:px-4 py-2.5 rounded-lg bg-slate-800/50 border border-emerald-500/20 text-white placeholder-slate-500 text-sm focus:border-emerald-400 focus:outline-none transition-all duration-300"
+                        className="w-full px-3 sm:px-4 py-3 rounded-sm bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-sm focus:border-emerald-400 focus:outline-none transition-colors duration-200"
                         placeholder={t("contact.form.emailPlaceholder")}
                       />
                     </div>
@@ -1216,7 +1188,7 @@ export default function Home() {
                           message: e.target.value,
                         })
                       }
-                      className="w-full px-3 sm:px-4 py-2.5 rounded-lg bg-slate-800/50 border border-emerald-500/20 text-white placeholder-slate-500 text-sm focus:border-emerald-400 focus:outline-none transition-all duration-300 resize-none h-24 sm:h-32"
+                      className="w-full px-3 sm:px-4 py-3 rounded-sm bg-slate-950 border border-slate-700 text-white placeholder-slate-500 text-sm focus:border-emerald-400 focus:outline-none transition-colors duration-200 resize-none h-24 sm:h-32"
                       placeholder={t("contact.form.messagePlaceholder")}
                     ></textarea>
                   </div>
@@ -1284,7 +1256,7 @@ export default function Home() {
 
       {/* Footer */}
       <div className="section-divider mx-auto max-w-5xl"></div>
-      <section className="relative z-10 py-12">
+      <section className="footer-shell relative z-10 py-12">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-8">
             <motion.div
@@ -1423,47 +1395,50 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Language Switcher Button */}
-      <motion.button
-        onClick={() => setLanguageOpen(true)}
-        className="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-green-500 hover:from-emerald-300 hover:to-green-400 text-white font-bold shadow-lg hover:shadow-emerald-500/50 transition-all duration-200 flex items-center justify-center text-xl cursor-pointer"
-        title="Change Language"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        transition={{ type: "spring", stiffness: 300 }}
-      >
-        🌐
-      </motion.button>
-
-      {/* Language Dialog */}
-      <Dialog open={languageOpen} onOpenChange={setLanguageOpen}>
-        <DialogContent onClose={() => setLanguageOpen(false)}>
-          <DialogHeader>
-            <DialogTitle>Select Language / Seleziona Lingua</DialogTitle>
-          </DialogHeader>
-          <DialogBody>
-            <div className="space-y-2">
-              {languages.map((lang, index) => (
+      <div className="language-dock">
+        <motion.div
+          className="language-options"
+          initial={false}
+          animate={{
+            opacity: languageOpen ? 1 : 0,
+            y: languageOpen ? 0 : 14,
+            scale: languageOpen ? 1 : 0.92,
+            pointerEvents: languageOpen ? "auto" : "none",
+          }}
+          transition={{ type: "spring", stiffness: 420, damping: 30 }}
+          aria-hidden={!languageOpen}
+        >
+          <span className="language-caption">{t("language.select")}</span>
+          {languages.map((lang, index) => (
                 <motion.button
                   key={lang.code}
                   onClick={() => handleLanguageChange(lang.code)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer ${
-                    i18n.language === lang.code
-                      ? "bg-emerald-500/30 border border-emerald-400 text-emerald-300"
-                      : "bg-slate-700/30 border border-slate-600/30 text-slate-300 hover:bg-slate-700/50 hover:border-emerald-500/50"
-                  }`}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
+                  className={`language-option ${i18n.language === lang.code ? "is-active" : ""}`}
+                  initial={false}
+                  animate={{
+                    opacity: languageOpen ? 1 : 0,
+                    x: languageOpen ? 0 : 18,
+                  }}
+                  transition={{ delay: languageOpen ? index * 0.045 : 0 }}
                 >
-                  <span className="text-2xl">{lang.flag}</span>
-                  <span className="font-semibold">{lang.name}</span>
+                  <span className="language-flag">{lang.flag}</span>
+                  <span>{lang.name}</span>
+                  <span className="language-code">{lang.code.toUpperCase()}</span>
                 </motion.button>
-              ))}
-            </div>
-          </DialogBody>
-        </DialogContent>
-      </Dialog>
+          ))}
+        </motion.div>
+        <motion.button
+          onClick={() => setLanguageOpen((open) => !open)}
+          className={`language-trigger ${languageOpen ? "is-open" : ""}`}
+          title={t("language.select")}
+          aria-label={t("language.select")}
+          aria-expanded={languageOpen}
+          whileTap={{ scale: 0.94 }}
+        >
+          <Globe className="w-5 h-5" />
+          <span>{languages.find((lang) => lang.code === i18n.language)?.code.toUpperCase() ?? "IT"}</span>
+        </motion.button>
+      </div>
 
       {/* Project Modal */}
       <Dialog

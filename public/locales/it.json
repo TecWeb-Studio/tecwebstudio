@@ -13,12 +13,25 @@
     "next": "Successivo"
   },
   "hero": {
-    "badge": "Due Studenti, Risultati Professionali",
+    "badge": "Due Professionisti, Risultati Concreti",
     "title": {
       "part1": "Soluzioni Digitali per",
       "part2": "Aziende in Crescita"
     },
-    "description": "TecWeb Studio è un progetto ideato, sviluppato e diretto da due studenti dell'ITTS Vito Volterra. Lo sviluppo di siti web all'avanguardia è il principale prodotto e ognuno di questi è provvisto di un ottimo punteggio SEO. Combiniamo design moderno con tecnologia all'avanguardia per dare alla tua azienda la presenza digitale che merita.",
+    "proof": {
+      "web": "Prodotti digitali",
+      "ai": "Sviluppo assistito",
+      "it": "Supporto completo"
+    },
+    "description": "TecWeb Studio è un progetto ideato, sviluppato e diretto da due professionisti digitali e studenti dell'Università di Udine. Lo sviluppo di siti web all'avanguardia è il principale prodotto e ognuno di questi è provvisto di un ottimo punteggio SEO. Combiniamo design moderno con tecnologia all'avanguardia per dare alla tua azienda la presenza digitale che merita.",
+    "studio": {
+      "badge": "Note dallo studio / 2026",
+      "statement": "Siti chiari, rapidi e costruiti attorno a chi li usa.",
+      "development": "01 — Sviluppo",
+      "identity": "02 — Identità digitale",
+      "performance": "03 — Prestazioni",
+      "maintenance": "04 — Manutenzione"
+    },
     "cta": {
       "start": "Inizia il Tuo Progetto",
       "viewWork": "Vedi il Nostro Lavoro"
@@ -62,6 +75,18 @@
       "title": "Traduzioni",
       "description": "Servizi professionali di traduzione siti web per raggiungere un pubblico globale"
     },
+    "hardware": {
+      "title": "Build PC su Misura",
+      "description": "Assemblaggio, upgrade e configurazione di computer pensati per lavoro, studio e gaming"
+    },
+    "systems": {
+      "title": "Sistemi e Formattazione",
+      "description": "Installazione sistemi operativi, migrazione dati, backup e ottimizzazione del dispositivo"
+    },
+    "itSupport": {
+      "title": "Assistenza IT",
+      "description": "Supporto tecnico, diagnostica e risoluzione problemi per dispositivi, reti e software"
+    },
     "feature": {
       "customUI": "UI/UX Personalizzato",
       "responsive": "Design Responsivo",
@@ -79,7 +104,16 @@
       "updates": "Aggiornamenti",
       "multilingual": "Supporto Multilingue",
       "culturalAdaptation": "Adattamento Culturale",
-      "seoLocalization": "Localizzazione SEO"
+      "seoLocalization": "Localizzazione SEO",
+      "customBuilds": "Configurazioni su Misura",
+      "upgrades": "Upgrade Hardware",
+      "diagnostics": "Diagnostica",
+      "installation": "Installazione OS",
+      "backup": "Backup e Migrazione",
+      "optimization": "Ottimizzazione",
+      "remoteSupport": "Assistenza Remota",
+      "troubleshooting": "Risoluzione Problemi",
+      "maintenance": "Manutenzione"
     }
   },
   "portfolio": {
@@ -129,7 +163,7 @@
   "team": {
     "badge": "Conosci il Team",
     "title": "Giovani Talenti, Risultati Professionali",
-    "description": "Due sviluppatori appassionati dell'ITTS Vito Volterra dediti all'eccellenza",
+    "description": "Due sviluppatori appassionati dell'Università di Udine dediti all'eccellenza",
     "skills": "Competenze",
     "achievements": "Risultati",
     "members": {
@@ -137,7 +171,7 @@
         "name": "Stefano Casonato",
         "subtitle": "Developer/Designer",
         "role": "Sviluppatore Full-Stack",
-        "school": "ITTS Vito Volterra - Specializzazione: Informatica",
+        "school": "Professionista digitale · Università di Udine",
         "achievement1": "Esperto in tecnologie web moderne",
         "achievement2": "Specialista UI/UX Design",
         "achievement3": "Sviluppo Full-stack",
@@ -147,11 +181,11 @@
         "name": "Toselli Marco",
         "subtitle": "Developer/Designer",
         "role": "Specialista Frontend/Backend",
-        "school": "ITTS Vito Volterra - Specializzazione: Informatica",
-        "achievement1": "Esperto di Design Creativo",
-        "achievement2": "Specialista User Experience",
-        "achievement3": "Strategia di Brand",
-        "achievement4": "Animazioni e Interazioni"
+        "school": "Professionista digitale · Università di Udine",
+        "achievement1": "Sviluppo software assistito dall'intelligenza artificiale",
+        "achievement2": "Automazione di workflow e processi digitali",
+        "achievement3": "Design e sviluppo di interfacce responsive",
+        "achievement4": "Animazioni e interazioni avanzate"
       }
     }
   },
@@ -167,7 +201,7 @@
       "giulia": {
         "name": "Giulia Bianchi",
         "role": "Fondatrice, TechCorp Solutions",
-        "content": "Due studenti di talento con competenze professionali. Hanno consegnato oltre le nostre aspettative."
+        "content": "Due professionisti di talento con competenze specializzate. Hanno consegnato oltre le nostre aspettative."
       },
       "andrea": {
         "name": "Andrea Ventura",
@@ -210,7 +244,7 @@
     "message": "Al momento non siamo in grado di programmare chiamate. Ti preghiamo di contattarci via email o tramite il modulo di contatto."
   },
   "footer": {
-    "description": "Due studenti appassionati che creano soluzioni digitali straordinarie per aziende in crescita.",
+    "description": "Due professionisti che creano soluzioni digitali straordinarie per aziende in crescita.",
     "services": "Servizi",
     "webDesign": "Web Design",
     "development": "Sviluppo",
@@ -222,7 +256,7 @@
     "contact": "Contatti",
     "blog": "Blog",
     "connect": "Connettiti",
-    "copyright": "© 2026 TecWeb Studio. Studenti dell'ITTS Vito Volterra. | Creato con 💚 per l'eccellenza digitale"
+    "copyright": "© 2026 TecWeb Studio. Professionisti digitali dell'Università di Udine."
   },
   "language": {
     "select": "Seleziona Lingua / Select Language"

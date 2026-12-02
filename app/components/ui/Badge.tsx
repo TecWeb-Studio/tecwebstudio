@@ -13,17 +13,17 @@ export function Badge({
   className,
 }: BadgeProps) {
   const variantStyles = {
-    default: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/50",
-    success: "bg-green-500/20 text-green-300 border border-green-500/50",
-    warning: "bg-yellow-500/20 text-yellow-300 border border-yellow-500/50",
-    error: "bg-red-500/20 text-red-300 border border-red-500/50",
-    info: "bg-blue-500/20 text-blue-300 border border-blue-500/50",
+    default: "bg-emerald-400/10 text-emerald-200 border border-emerald-400/30",
+    success: "bg-emerald-400 text-slate-950 border border-emerald-300",
+    warning: "bg-yellow-400/10 text-yellow-200 border border-yellow-400/30",
+    error: "bg-red-400/10 text-red-200 border border-red-400/30",
+    info: "bg-slate-800 text-slate-300 border border-slate-700",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold",
+        "inline-flex items-center px-2.5 py-1 rounded-sm text-xs font-medium tracking-wide",
         variantStyles[variant],
         className
       )}

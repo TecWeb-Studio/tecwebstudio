@@ -13,9 +13,8 @@ export function Dialog({ open, onOpenChange, children }: DialogProps) {
 
   return (
     <>
-      {/* Backdrop: use same translucency/backdrop as Navbar (no strong darkening) */}
       <div
-        className="fixed inset-0 z-40 bg-gradient-to-b from-black/20 to-transparent backdrop-blur-md"
+        className="fixed inset-0 z-40 bg-slate-950/80 backdrop-blur-sm"
         onClick={() => onOpenChange(false)}
       ></div>
 
@@ -45,7 +44,7 @@ export function DialogContent({
   return (
     <div
       className={cn(
-        "relative bg-gradient-to-br from-slate-800/95 to-slate-900/95 backdrop-blur-xl border border-emerald-500/30 rounded-2xl shadow-2xl shadow-emerald-500/20 p-6 w-full animate-in fade-in zoom-in-95 duration-200",
+        "relative bg-slate-900 border border-slate-700 rounded-md shadow-2xl p-6 w-full animate-in fade-in zoom-in-95 duration-200",
         className
       )}
       onClick={(e) => e.stopPropagation()}

@@ -13,12 +13,25 @@
     "next": "Suivant"
   },
   "hero": {
-    "badge": "Deux Étudiants, Résultats Professionnels",
+    "badge": "Deux Professionnels, Des Résultats Concrets",
     "title": {
       "part1": "Nous Créons des Solutions Numériques pour",
       "part2": "les Entreprises en Croissance"
     },
-    "description": "TecWeb Studio est un projet conçu, développé et dirigé par deux étudiants de l'ITTS Vito Volterra. Le développement de sites web de pointe est notre produit principal et chacun d'eux bénéficie d'un excellent score SEO. Nous combinons le design moderne avec la technologie de pointe pour donner à votre entreprise la présence numérique qu'elle mérite.",
+    "proof": {
+      "web": "Produits numériques",
+      "ai": "Développement assisté",
+      "it": "Support complet"
+    },
+    "description": "TecWeb Studio est un projet conçu, développé et dirigé par deux professionnels du numérique étudiant à l'Université d'Udine. Le développement de sites web de pointe est notre produit principal et chacun d'eux bénéficie d'un excellent score SEO. Nous combinons le design moderne avec la technologie de pointe pour donner à votre entreprise la présence numérique qu'elle mérite.",
+    "studio": {
+      "badge": "Notes du studio / 2026",
+      "statement": "Des sites clairs, rapides et pensés autour de leurs utilisateurs.",
+      "development": "01 — Développement",
+      "identity": "02 — Identité numérique",
+      "performance": "03 — Performance",
+      "maintenance": "04 — Maintenance"
+    },
     "cta": {
       "start": "Commencer Votre Projet",
       "viewWork": "Voir Notre Travail"
@@ -62,6 +75,18 @@
       "title": "Traductions",
       "description": "Services professionnels de traduction de sites web pour une portée mondiale"
     },
+    "hardware": {
+      "title": "PC Sur Mesure",
+      "description": "Assemblage, mise à niveau et configuration d'ordinateurs pour le travail, les études et le jeu"
+    },
+    "systems": {
+      "title": "Systèmes et Formatage",
+      "description": "Installation de systèmes, migration des données, sauvegardes et optimisation des appareils"
+    },
+    "itSupport": {
+      "title": "Assistance Informatique",
+      "description": "Support technique, diagnostic et dépannage des appareils, réseaux et logiciels"
+    },
     "feature": {
       "customUI": "UI/UX Personnalisée",
       "responsive": "Design Responsif",
@@ -79,7 +104,16 @@
       "updates": "Mises à Jour",
       "multilingual": "Support Multilingue",
       "culturalAdaptation": "Adaptation Culturelle",
-      "seoLocalization": "Localisation SEO"
+      "seoLocalization": "Localisation SEO",
+      "customBuilds": "Configurations Sur Mesure",
+      "upgrades": "Mises à Niveau Matérielles",
+      "diagnostics": "Diagnostic",
+      "installation": "Installation OS",
+      "backup": "Sauvegarde et Migration",
+      "optimization": "Optimisation",
+      "remoteSupport": "Assistance à Distance",
+      "troubleshooting": "Dépannage",
+      "maintenance": "Maintenance"
     }
   },
   "portfolio": {
@@ -131,7 +165,7 @@
   "team": {
     "badge": "Rencontrez l'Équipe",
     "title": "Jeunes Talents, Résultats Professionnels",
-    "description": "Deux développeurs passionnés de l'ITTS Vito Volterra dédiés à l'excellence",
+    "description": "Deux développeurs passionnés de l'Université d'Udine dédiés à l'excellence",
     "skills": "Compétences",
     "achievements": "Réalisations",
     "members": {
@@ -139,7 +173,7 @@
         "name": "Stefano Casonato",
         "subtitle": "Développeur/Designer",
         "role": "Développeur Full-Stack",
-        "school": "ITTS Vito Volterra - Spécialisation: Informatique",
+        "school": "Professionnel du numérique · Université d'Udine",
         "achievement1": "Expert en technologies web modernes",
         "achievement2": "Spécialiste UI/UX Design",
         "achievement3": "Développement Full-stack",
@@ -149,11 +183,11 @@
         "name": "Toselli Marco",
         "subtitle": "Développeur/Designer",
         "role": "Spécialiste Frontend/Backend",
-        "school": "ITTS Vito Volterra - Spécialisation: Informatique",
-        "achievement1": "Expert en Design Créatif",
-        "achievement2": "Spécialiste Expérience Utilisateur",
-        "achievement3": "Stratégie de Marque",
-        "achievement4": "Animations et Interactions"
+        "school": "Professionnel du numérique · Université d'Udine",
+        "achievement1": "Développement logiciel assisté par IA",
+        "achievement2": "Automatisation des workflows et processus numériques",
+        "achievement3": "Conception et développement d'interfaces responsives",
+        "achievement4": "Animations et interactions avancées"
       }
     }
   },
@@ -169,7 +203,7 @@
       "giulia": {
         "name": "Giulia Bianchi",
         "role": "Fondatrice, TechCorp Solutions",
-        "content": "Deux étudiants talentueux avec expertise professionnelle. Ils ont livré au-delà de nos attentes."
+        "content": "Deux professionnels talentueux aux compétences spécialisées. Ils ont livré au-delà de nos attentes."
       },
       "andrea": {
         "name": "Andrea Ventura",
@@ -212,7 +246,7 @@
     "message": "Nous ne sommes actuellement pas en mesure de planifier des appels. Veuillez nous contacter par e-mail ou via le formulaire de contact."
   },
   "footer": {
-    "description": "Deux étudiants passionnés créant des solutions numériques exceptionnelles pour les entreprises en croissance.",
+    "description": "Deux professionnels créant des solutions numériques exceptionnelles pour les entreprises en croissance.",
     "services": "Services",
     "webDesign": "Web Design",
     "development": "Développement",
@@ -224,7 +258,7 @@
     "contact": "Contact",
     "blog": "Blog",
     "connect": "Connexion",
-    "copyright": "© 2026 TecWeb Studio. Étudiants de l'ITTS Vito Volterra. | Créé avec 💚 pour l'excellence numérique"
+    "copyright": "© 2026 TecWeb Studio. Professionnels du numérique à l'Université d'Udine."
   },
   "language": {
     "select": "Sélectionner la Langue / Select Language"
