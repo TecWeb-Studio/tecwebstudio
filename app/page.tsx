@@ -46,7 +46,9 @@ export default function Home() {
   >("idle");
   const [languageOpen, setLanguageOpen] = useState(false);
   const [portfolioIndex, setPortfolioIndex] = useState(0);
+  const [portfolioSnapCount, setPortfolioSnapCount] = useState(0);
   const [serviceIndex, setServiceIndex] = useState(0);
+  const [serviceSnapCount, setServiceSnapCount] = useState(0);
   const [portfolioCanPrev, setPortfolioCanPrev] = useState(false);
   const [portfolioCanNext, setPortfolioCanNext] = useState(true);
   const [servicesCanPrev, setServicesCanPrev] = useState(false);
@@ -76,6 +78,7 @@ export default function Home() {
 
     const syncPortfolio = () => {
       setPortfolioIndex(portfolioEmblaApi.selectedScrollSnap());
+      setPortfolioSnapCount(portfolioEmblaApi.scrollSnapList().length);
       setPortfolioCanPrev(portfolioEmblaApi.canScrollPrev());
       setPortfolioCanNext(portfolioEmblaApi.canScrollNext());
     };
@@ -95,6 +98,7 @@ export default function Home() {
 
     const syncServices = () => {
       setServiceIndex(servicesEmblaApi.selectedScrollSnap());
+      setServiceSnapCount(servicesEmblaApi.scrollSnapList().length);
       setServicesCanPrev(servicesEmblaApi.canScrollPrev());
       setServicesCanNext(servicesEmblaApi.canScrollNext());
     };
@@ -787,10 +791,10 @@ export default function Home() {
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <div className="carousel-progress">
-                <span style={{ transform: `scaleX(${(portfolioIndex + 1) / filteredProjects.length})` }} />
+                <span style={{ transform: `scaleX(${portfolioSnapCount > 0 ? (portfolioIndex + 1) / portfolioSnapCount : 1})` }} />
               </div>
               <span className="carousel-count">
-                {String(portfolioIndex + 1).padStart(2, "0")} / {String(filteredProjects.length).padStart(2, "0")}
+                {String(portfolioIndex + 1).padStart(2, "0")} / {String(portfolioSnapCount || filteredProjects.length).padStart(2, "0")}
               </span>
               <button
                 onClick={() => portfolioEmblaApi?.scrollNext()}
@@ -907,10 +911,10 @@ export default function Home() {
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <div className="carousel-progress">
-                <span style={{ transform: `scaleX(${(serviceIndex + 1) / services.length})` }} />
+                <span style={{ transform: `scaleX(${serviceSnapCount > 0 ? (serviceIndex + 1) / serviceSnapCount : 1})` }} />
               </div>
               <span className="carousel-count">
-                {String(serviceIndex + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
+                {String(serviceIndex + 1).padStart(2, "0")} / {String(serviceSnapCount || services.length).padStart(2, "0")}
               </span>
               <button
                 onClick={() => servicesEmblaApi?.scrollNext()}
@@ -1536,19 +1540,42 @@ export default function Home() {
       >
         <DialogContent
           onClose={() => setSelectedProject(null)}
-          className="max-w-md"
+          className="max-w-sm"
         >
           {selectedProject && (
             <>
-              <DialogHeader>
-                <DialogTitle className="text-center">
-                  {t("portfolio.visitWebsite")}
-                </DialogTitle>
-              </DialogHeader>
+              {/* Project preview header */}
+              <div
+                className="relative overflow-hidden rounded-lg mb-5 px-5 py-5 text-center border border-[var(--line)]"
+                style={{
+                  background: `linear-gradient(135deg, var(--panel-bright) 50%, ${selectedProject.accent}18)`,
+                }}
+              >
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    background: `radial-gradient(circle at 50% 100%, ${selectedProject.accent}22, transparent 70%)`,
+                  }}
+                />
+                <div className="relative">
+                  <div className="text-4xl mb-2">{selectedProject.image}</div>
+                  <div className="font-bold text-white text-base leading-tight">
+                    {t(selectedProject.titleKey)}
+                  </div>
+                  <div
+                    className="font-mono text-xs mt-1 tracking-tight"
+                    style={{ color: selectedProject.accent, opacity: 0.7 }}
+                  >
+                    {selectedProject.url
+                      .replace(/^https?:\/\//, "")
+                      .replace(/\/$/, "")}
+                  </div>
+                </div>
+              </div>
+
               <DialogBody>
-                <div className="text-center space-y-6">
-                  <div className="text-4xl">{selectedProject.image}</div>
-                  <p className="text-slate-300">
+                <div className="text-center space-y-5">
+                  <p className="text-[var(--muted)] text-sm leading-relaxed">
                     {t("portfolio.visitQuestion", {
                       project: t(selectedProject.titleKey),
                     })}
@@ -1557,7 +1584,7 @@ export default function Home() {
                     <Button
                       variant="outline"
                       onClick={() => setSelectedProject(null)}
-                      className="px-6"
+                      size="md"
                     >
                       {t("common.no")}
                     </Button>
@@ -1572,8 +1599,10 @@ export default function Home() {
                         }
                         setSelectedProject(null);
                       }}
-                      className="px-6"
+                      size="md"
+                      className="gap-2"
                     >
+                      <ArrowUpRight className="w-4 h-4" />
                       {t("common.yes")}
                     </Button>
                   </div>

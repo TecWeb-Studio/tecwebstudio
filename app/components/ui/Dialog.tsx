@@ -61,7 +61,7 @@ export function DialogContent({
   return (
     <div
       className={cn(
-        "relative bg-slate-900 border border-slate-700 rounded-md shadow-2xl p-6 w-full animate-in fade-in zoom-in-95 duration-200",
+        "relative bg-[var(--panel)] border border-[var(--line)] rounded-xl shadow-2xl p-6 w-full animate-in fade-in zoom-in-95 duration-200",
         className
       )}
       onClick={(e) => e.stopPropagation()}
@@ -70,7 +70,7 @@ export function DialogContent({
         <button
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute top-4 right-4 p-1 rounded-lg hover:bg-slate-700/50 transition-colors text-slate-400 hover:text-white"
+          className="absolute top-4 right-4 p-1 rounded-lg hover:bg-white/10 transition-colors text-[var(--muted)] hover:text-white"
         >
           <X className="w-5 h-5" />
         </button>

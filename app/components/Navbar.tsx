@@ -67,7 +67,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-4">
             <button
               onClick={() => scrollToSection("contact-section")}
-              className="px-5 py-2 font-semibold text-xs uppercase tracking-[0.12em] text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors duration-200 cursor-pointer"
+              className="px-5 py-2 rounded-lg font-semibold text-xs uppercase tracking-[0.12em] text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors duration-200 cursor-pointer"
             >
               {t("cta.startProject")}
             </button>
@@ -116,7 +116,7 @@ export default function Navbar() {
             ))}
             <button
               onClick={() => scrollToSection("contact-section")}
-              className="w-full mt-4 px-6 py-3 font-semibold text-xs uppercase tracking-wider text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors duration-200 text-center block"
+              className="w-full mt-4 px-6 py-3 rounded-lg font-semibold text-xs uppercase tracking-wider text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors duration-200 text-center block"
             >
               {t("cta.startProject")}
             </button>
